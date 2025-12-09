@@ -1,0 +1,64 @@
+<div
+  class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-8 mt-8 max-w-md mx-auto"
+>
+  <h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
+  <form method="POST" action="/login" class="space-y-4">
+    <div>
+      <label class="block mb-1">Email</label>
+      <input
+        name="email"
+        type="email"
+        required
+        class="w-full p-2 rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700"
+      />
+    </div>
+    <div>
+      <label class="block mb-1">Password</label>
+      <div class="relative">
+        <input
+          id="loginPassword"
+          name="password"
+          type="password"
+          required
+          class="w-full p-2 rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 pr-12"
+        />
+        <button
+          type="button"
+          class="toggle-password absolute inset-y-0 right-2 flex items-center text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900"
+          data-target="#loginPassword"
+        >
+          Show
+        </button>
+      </div>
+    </div>
+    <button
+      type="submit"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+    >
+      Login
+    </button>
+  </form>
+  <p class="mt-4 text-center text-gray-700 dark:text-gray-300">
+    Or register:
+    <a href="/admin/register" class="text-blue-500 hover:underline">Admin</a> |
+    <a href="/user/register" class="text-green-500 hover:underline">User</a>
+  </p>
+</div>
+
+<!-- jQuery CDN For Ajax-->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    $(".toggle-password").on("click", function () {
+      const input = $($(this).data("target"));
+      if (input.attr("type") === "password") {
+        input.attr("type", "text");
+        $(this).text("Hide");
+      } else {
+        input.attr("type", "password");
+        $(this).text("Show");
+      }
+    });
+  });
+</script>

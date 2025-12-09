@@ -1,0 +1,63 @@
+<div class="flex min-h-screen bg-gray-100 dark:bg-gray-900">
+  <!-- Sidebar Include -->
+  <%- include('partials/sidebar') %>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8">
+    <!-- All Projects -->
+    <h3 class="text-xl font-semibold mb-4">All Projects</h3>
+    <div class="overflow-x-auto mb-8">
+      <table class="min-w-full text-left border border-gray-300 dark:border-gray-600 rounded">
+        <thead class="bg-gray-200 dark:bg-gray-700">
+          <tr>
+            <th class="px-4 py-2">Title</th>
+            <th class="px-4 py-2">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(p => { %>
+          <tr class="border-t border-gray-300 dark:border-gray-600">
+            <td class="px-4 py-2 font-semibold"><%= p.title %></td>
+            <td class="px-4 py-2"><%= p.description || '—' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Assignments -->
+    <h3 class="text-xl font-semibold mb-2">Assignments</h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left border border-gray-300 dark:border-gray-600 rounded">
+        <thead class="bg-gray-200 dark:bg-gray-700">
+          <tr>
+            <th class="px-4 py-2">Project</th>
+            <th class="px-4 py-2">User</th>
+            <th class="px-4 py-2">Status</th>
+            <th class="px-4 py-2">User Completed?</th>
+            <th class="px-4 py-2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% assignments.forEach(a => { %>
+          <tr class="border-t border-gray-300 dark:border-gray-600">
+            <td class="px-4 py-2"><%= a.project?.title %></td>
+            <td class="px-4 py-2"><%= a.user?.email %></td>
+            <td class="px-4 py-2"><%= a.status %></td>
+            <td class="px-4 py-2"><%= a.completedByUser ? 'Yes' : 'No' %></td>
+            <td class="px-4 py-2">
+              <% if (a.completedByUser) { %>
+              <form method="POST" action="/admin/assignment/<%= a._id %>/acknowledge">
+                <button class="px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition">
+                  Acknowledge
+                </button>
+              </form>
+              <% } else { %> — <% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>

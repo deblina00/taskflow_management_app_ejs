@@ -1,0 +1,41 @@
+<div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 mt-8 max-w-xl mx-auto">
+  <h2 class="text-2xl font-bold mb-4">User Dashboard</h2>
+  <p class="mb-4">Welcome, <strong><%= userEmail %></strong></p>
+
+  <h3 class="text-xl font-semibold mb-2">Your Assigned Projects</h3>
+
+  <div class="mb-4">
+    <label class="block mb-1">Select Assigned Project</label>
+    <select id="assignmentSelect" onchange="onAssignmentChange()" class="w-full p-2 rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700">
+      <option value="">-- select assignment --</option>
+      <% assignments.forEach(a => { %>
+        <option value="<%= a._id %>"><%= a.project?.title %> (<%= a.status %>)</option>
+      <% }) %>
+    </select>
+  </div>
+
+  <form id="statusForm" method="POST" class="hidden space-y-3">
+    <label class="block mb-1">Update Status</label>
+    <select name="status" class="w-full p-2 rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700">
+      <option value="beginning">beginning</option>
+      <option value="in progress">in progress</option>
+      <option value="completed">completed</option>
+    </select>
+    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Save Status</button>
+  </form>
+
+  <script>
+    function onAssignmentChange(){
+      const sel = document.getElementById('assignmentSelect');
+      const val = sel.value;
+      const form = document.getElementById('statusForm');
+      if(!val){ 
+        form.classList.add('hidden'); 
+        form.action = ''; 
+        return; 
+      }
+      form.classList.remove('hidden');
+      form.action = '/user/assignment/' + val + '/status';
+    }
+  </script>
+</div>
